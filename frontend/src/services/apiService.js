@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5001/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -17,6 +17,13 @@ export const apiService = {
   },
 
   // Patients
+  /**
+   * Fetch paginated list of patients
+   * @param {number} page - Page number (default: 1)
+   * @param {number} limit - Items per page (default: 10)
+   * @param {string} search - Search term
+   * @returns {Promise<Object>} - Patients data and pagination info
+   */
   getPatients: async (page = 1, limit = 10, search = '') => {
     const response = await api.get('/patients', {
       params: { page, limit, search },
@@ -24,22 +31,38 @@ export const apiService = {
     return response.data;
   },
 
+  /**
+   * Get patient details by ID
+   * @param {string} id - Patient ID
+   * @returns {Promise<Object>} - Patient details
+   */
   getPatient: async (id) => {
     const response = await api.get(`/patients/${id}`);
     return response.data;
   },
 
+  /**
+   * Get medical records for a patient
+   * @param {string} patientId - Patient ID
+   * @returns {Promise<Object>} - List of medical records
+   */
   getPatientRecords: async (patientId) => {
     const response = await api.get(`/patients/${patientId}/records`);
     return response.data;
   },
 
   // Consents
+  /**
+   * Fetch consents with optional filters
+   * @param {string} patientId - Filter by patient ID
+   * @param {string} status - Filter by status (active, pending, etc.)
+   * @returns {Promise<Object>} - List of consents
+   */
   getConsents: async (patientId = null, status = null) => {
     const params = {};
     if (patientId) params.patientId = patientId;
     if (status) params.status = status;
-    
+
     const response = await api.get('/consents', { params });
     return response.data;
   },
@@ -49,21 +72,38 @@ export const apiService = {
     return response.data;
   },
 
+  /**
+   * Create a new consent
+   * @param {Object} consentData - { patientId, purpose, walletAddress, signature }
+   * @returns {Promise<Object>} - Created consent
+   */
   createConsent: async (consentData) => {
     const response = await api.post('/consents', consentData);
     return response.data;
   },
 
+  /**
+   * Update consent status
+   * @param {string} id - Consent ID
+   * @param {Object} updates - { status, blockchainTxHash }
+   * @returns {Promise<Object>} - Updated consent
+   */
   updateConsent: async (id, updates) => {
     const response = await api.patch(`/consents/${id}`, updates);
     return response.data;
   },
 
   // Transactions
+  /**
+   * Fetch transactions for a wallet
+   * @param {string} walletAddress - Wallet address to filter by
+   * @param {number} limit - Max number of transactions
+   * @returns {Promise<Object>} - List of transactions
+   */
   getTransactions: async (walletAddress = null, limit = 20) => {
     const params = { limit };
     if (walletAddress) params.walletAddress = walletAddress;
-    
+
     const response = await api.get('/transactions', { params });
     return response.data;
   },

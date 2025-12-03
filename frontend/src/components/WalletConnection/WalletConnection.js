@@ -1,5 +1,7 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import './WalletConnection.css';
+import Button from '../common/Button/Button';
 
 const WalletConnection = ({ account, isConnected, onConnect, onDisconnect }) => {
   const formatAddress = (address) => {
@@ -15,17 +17,24 @@ const WalletConnection = ({ account, isConnected, onConnect, onDisconnect }) => 
             <span className="wallet-icon">🔗</span>
             <span className="address-text">{formatAddress(account)}</span>
           </div>
-          <button className="disconnect-btn" onClick={onDisconnect}>
+          <Button onClick={onDisconnect} variant="outline" size="small">
             Disconnect
-          </button>
+          </Button>
         </div>
       ) : (
-        <button className="connect-btn" onClick={onConnect}>
+        <Button onClick={onConnect} variant="primary">
           Connect MetaMask
-        </button>
+        </Button>
       )}
     </div>
   );
+};
+
+WalletConnection.propTypes = {
+  account: PropTypes.string,
+  isConnected: PropTypes.bool.isRequired,
+  onConnect: PropTypes.func.isRequired,
+  onDisconnect: PropTypes.func.isRequired,
 };
 
 export default WalletConnection;

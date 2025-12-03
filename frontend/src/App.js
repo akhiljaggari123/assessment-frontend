@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import './App.css';
-import WalletConnection from './components/WalletConnection';
-import PatientList from './components/PatientList';
-import PatientDetail from './components/PatientDetail';
-import ConsentManagement from './components/ConsentManagement';
-import TransactionHistory from './components/TransactionHistory';
-import StatsDashboard from './components/StatsDashboard';
+import WalletConnection from './components/WalletConnection/WalletConnection';
+import PatientList from './components/PatientList/PatientList';
+import PatientDetail from './components/PatientDetail/PatientDetail';
+import ConsentManagement from './components/ConsentManagement/ConsentManagement';
+import TransactionHistory from './components/TransactionHistory/TransactionHistory';
+import StatsDashboard from './components/StatsDashboard/StatsDashboard';
 import { useWeb3 } from './hooks/useWeb3';
 import { apiService } from './services/apiService';
 
